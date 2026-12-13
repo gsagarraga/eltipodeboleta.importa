@@ -1,0 +1,7 @@
+# Historial · ¿El tipo de boleta importa?
+
+## 2026-12-13 · Documentación de mantenimiento
+
+Base revisada en [9c74303](https://github.com/gsagarraga/eltipodeboleta.importa/commit/9c7430342667e6aee7419d3aa60e78f5b44ba39c). Se documentaron la estructura, las pruebas sugeridas y los pendientes. Esta entrada inicia el registro y no reconstruye versiones anteriores. Solo se modificó documentación.
+
+[Guía de cambios](AGENTS.md)
