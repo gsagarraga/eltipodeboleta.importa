@@ -1,7 +1,7 @@
 # Mejoras propuestas · ¿El tipo de boleta importa?
 
-- [ ] Automatizar la comparación de las 24 filas por siete indicadores en cada idioma. La revisión inicial obtuvo 336 coincidencias numéricas.
-- [ ] Evaluar la carga diferida de las imágenes de boletas conservando su legibilidad en la presentación.
+- [x] Automatizar la comparación de las 24 filas por siete indicadores en cada idioma. La revisión inicial obtuvo 336 coincidencias numéricas.
+- [x] Evaluar la carga diferida de las imágenes de boletas conservando su legibilidad en la presentación.
 
 ## Cómo verificar los resultados
 
