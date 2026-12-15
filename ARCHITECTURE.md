@@ -20,3 +20,7 @@ Para publicar, incluí lib/ con su licencia y boletas/ junto a los HTML. En amba
 Desde la raíz, ejecutá `python tests/verificar.py` con Python 3. El control usa la biblioteca estándar y lee los archivos locales.
 
 [Volver al proyecto](README.md)
+
+## Navegación móvil
+
+El bloque de navegación al final del HTML usa pushState y popstate para cerrar una capa por vez mediante sus controles. Al cambiar esos controles, revisar los selectores de layers y probar el cierre manual y con Atrás.

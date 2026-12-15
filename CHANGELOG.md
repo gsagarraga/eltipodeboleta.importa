@@ -1,5 +1,9 @@
 # Historial · ¿El tipo de boleta importa?
 
+## 2026-12-15 · Navegación móvil
+
+El botón Atrás permite cerrar el menú y las imágenes ampliadas de las boletas sin salir de la página.
+
 ## 2026-12-13 · Gráficos locales y boletas compartidas
 
 Las dos versiones usan Chart.js 4.4.1 desde lib/ y cargan los JPEG de boletas/ al abrir la vista ampliada. La presentación usa SVG y conserva su imagen específica de Santa Fe.
