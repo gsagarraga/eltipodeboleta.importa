@@ -1,5 +1,9 @@
 # Historial · ¿El tipo de boleta importa?
 
+## 2026-12-15 · Portada pública y controles
+
+Se mejoraron la carga inicial, el foco del teclado y los metadatos. Se enlazó la portada original del estudio y se agregaron pruebas locales.
+
 ## 2026-12-15 · Navegación móvil
 
 El botón Atrás permite cerrar el menú y las imágenes ampliadas de las boletas sin salir de la página.
