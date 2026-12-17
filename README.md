@@ -1,27 +1,13 @@
 # ¿El tipo de boleta importa?
 
-[Abrir el proyecto](https://gsagarraga.github.io/eltipodeboleta.importa/) · [Más proyectos de Gonzalo Sagarraga](https://gsagarraga.github.io/)
+Un análisis descriptivo de 24 elecciones provinciales en Córdoba, Entre Ríos, Neuquén y Santa Fe entre 2003 y 2023. Compará la participación, el voto en blanco, el voto nulo y el voto cruzado según el tipo de boleta.
 
-Visualización bilingüe del trabajo final de Gonzalo Sagarraga sobre 24 elecciones provinciales de Córdoba, Entre Ríos, Neuquén y Santa Fe entre 2003 y 2023.
+**[Explorar el estudio](https://gsagarraga.github.io/eltipodeboleta.importa/)**
 
-Explorá los indicadores, cambiá de idioma y descargá [la base](tfg-boletas-datos.csv). El [diccionario de variables](datos-README.md) incluye fuentes, licencia de los datos y cita.
+Trabajo final de la Licenciatura en Ciencia Política, Facultad de Ciencias Sociales, Universidad Nacional de Córdoba. Disponible en español e inglés en su versión interactiva.
 
-## Vista local
+[Trabajo completo](https://rdu.unc.edu.ar/items/b8fe7c5a-3a95-4fec-8158-7202b0d90041) · [Base de datos CSV](tfg-boletas-datos.csv) · [Variables, fuentes, licencia y cita](datos-README.md)
 
-Desde la raíz del repositorio, ejecutá `python -m http.server 8000 --bind 127.0.0.1` con Python 3 y abrí [la portada](http://127.0.0.1:8000/). En Windows también podés usar `py` en lugar de `python`. Algunos recursos externos pueden requerir conexión.
+[![Portada de la investigación sobre boletas y resultados electorales](og-image.jpg)](https://gsagarraga.github.io/eltipodeboleta.importa/)
 
-## Mantenimiento
-
-- [Arquitectura y recorrido de los datos](ARCHITECTURE.md)
-- [Guía de cambios y pruebas](AGENTS.md)
-- [Contexto para Claude](CLAUDE.md)
-- [Historial](CHANGELOG.md) y [tareas propuestas](TODO.md)
-
-
-## Portada del estudio
-
-[![Vista de ¿El tipo de boleta importa?](og-image.jpg)](https://gsagarraga.github.io/eltipodeboleta.importa/)
-
-## Verificación local
-
-Ejecutá `python3 tests/sitio.py` desde la raíz antes de publicar. Requiere Python 3 y Node.js.
+[Gonzalo Sagarraga](https://gsagarraga.github.io/) · San Francisco, Córdoba, Argentina
