@@ -122,7 +122,7 @@ html{scroll-behavior:smooth; overflow-x:hidden;}
 
 body{
   margin:0;
-  overflow-x:hidden;
+  overflow-x:clip;
   background:
     radial-gradient(ellipse 900px 500px at 15% -10%, var(--glow-1) 0%, transparent 60%),
     radial-gradient(ellipse 700px 500px at 100% 10%, var(--glow-2) 0%, transparent 55%),
@@ -502,12 +502,14 @@ hr.rule{border:none; border-top:1px solid var(--line-soft); margin:0;}
 .seg button:not(.active):hover{color:var(--paper);}
 .checks{display:flex; flex-wrap:wrap; gap:8px;}
 .check-pill{
+  appearance:none; background:none; font:inherit;
   display:flex; align-items:center; gap:7px;
   border:1px solid var(--line-soft); border-radius:20px; padding:6px 12px 6px 8px;
   cursor:pointer; font-size:12px; color:var(--text-dim); transition:all .15s; user-select:none;
 }
 .check-pill .dot{width:9px; height:9px; border-radius:50%;}
-.check-pill.off{opacity:.35;}
+.check-pill.off:not(:focus-visible){opacity:.35;}
+.check-pill.off:focus-visible{text-decoration:line-through;}
 .check-pill:hover{border-color:var(--paper-dim);}
 .opt-toggle{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-dim); cursor:pointer;}
 .opt-toggle input{accent-color:var(--paper);}
@@ -1306,7 +1308,7 @@ footer{
 </section>
 </main>
 
-<footer>
+<footer id="fuentes">
   <div class="wrap">
     <div class="footer-top">
       <div style="display:flex; flex-wrap:wrap; gap:14px;">
@@ -1656,27 +1658,30 @@ document.getElementById('excludeOutlier').addEventListener('change', e=>{
 
 const provChecks = document.getElementById('provChecks');
 function buildProvChecks(){
-  provChecks.innerHTML = '';
-  Object.keys(PROV).forEach(pk=>{
-    const p = PROV[pk];
-    const el = document.createElement('div');
+  provChecks.replaceChildren();
+  function addSeries(key, series){
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'check-pill';
-    el.innerHTML = `<span class="dot" style="background:${p.color}"></span>${p.name}`;
-    el.onclick = ()=>{ state.active[pk] = !state.active[pk]; el.classList.toggle('off', !state.active[pk]); renderChart(); };
+    el.innerHTML = `<span class="dot" style="background:${series.color}"></span>${series.name}`;
+    function syncButton(){
+      el.classList.toggle('off', !state.active[key]);
+      el.setAttribute('aria-pressed', String(state.active[key]));
+    }
+    syncButton();
+    el.onclick = ()=>{
+      state.active[key] = !state.active[key];
+      syncButton();
+      renderChart();
+    };
     provChecks.appendChild(el);
-  });
-  const g = currentGroup();
-  const refKeys = state.metric==='both'
-    ? [...new Set(g.metrics.map(m=>DATA[m].ref).filter(Boolean))]
-    : [DATA[state.metric].ref].filter(Boolean);
-  refKeys.forEach(refKey=>{
-    const r = REF[refKey];
-    const el = document.createElement('div');
-    el.className = 'check-pill';
-    el.innerHTML = `<span class="dot" style="background:${r.color}"></span>${r.name}`;
-    el.onclick = ()=>{ state.active[refKey] = !state.active[refKey]; el.classList.toggle('off', !state.active[refKey]); renderChart(); };
-    provChecks.appendChild(el);
-  });
+  }
+  Object.keys(PROV).forEach(key=>addSeries(key, PROV[key]));
+  // El gráfico por tipo de boleta solo representa elecciones provinciales.
+  if(state.mode==='boleta') return;
+  const metrics = state.metric==='both' ? currentGroup().metrics : [state.metric];
+  const refs = new Set(metrics.map(key=>DATA[key].ref).filter(Boolean));
+  refs.forEach(key=>addSeries(key, REF[key]));
 }
 
 function C(name){
@@ -2206,6 +2211,32 @@ function applyTheme(theme, redraw){
    INIT
 ===================================================================== */
 syncUI();
+</script>
+<script>
+// Seguir la sección visible aunque se llegue a ella desplazándose sin usar el menú.
+(() => {
+  const links = document.querySelectorAll('.lang-switch a');
+  const sections = [...document.querySelectorAll('main > section[id], footer#fuentes')];
+  const nav = document.querySelector('.topnav');
+  function updateLinks(){
+    const readingLine = nav.offsetHeight + Math.min(100, window.innerHeight * .15);
+    let id = '';
+    for(const section of sections){
+      if(section.getBoundingClientRect().top > readingLine) break;
+      id = section.id;
+    }
+    if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) id = 'fuentes';
+    for(const link of links){
+      const hash = id ? '#' + id : '';
+      if(link.hash !== hash) link.hash = hash;
+    }
+  }
+  window.addEventListener('scroll', updateLinks, {passive:true});
+  window.addEventListener('resize', updateLinks);
+  window.addEventListener('pageshow', updateLinks);
+  for(const link of links) link.addEventListener('click', updateLinks);
+  updateLinks();
+})();
 </script>
 <script>
 // Cada nivel visible aporta una entrada temporal. El cierre usa el control de la propia página.
